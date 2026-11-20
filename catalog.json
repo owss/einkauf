@@ -138,6 +138,7 @@
     { "id": 90,  "group": "pflege", "unit": "stk", "names": { "ru_orig": "Зубная паста", "ru": "Зубная паста", "de": "Zahnpasta" } },
     { "id": 91,  "group": "pflege", "unit": "pkg", "names": { "ru_orig": "Ватные тампоны", "ru": "Ватные диски", "de": "Wattepads" } },
     { "id": 92,  "group": "pflege", "unit": "pkg", "names": { "ru_orig": "Палочки ватные", "ru": "Ватные палочки", "de": "Wattestäbchen" } },
+    { "id": 105, "group": "pflege", "unit": "pkg", "names": { "ru_orig": "Салфетки бумажные", "ru": "Бумажные салфетки", "de": "Taschentücher" } },
 
     { "id": 93,  "group": "putzen", "unit": "fl",  "names": { "ru_orig": "Мыло для посуды", "ru": "Средство для мытья посуды", "de": "Spülmittel" } },
     { "id": 94,  "group": "putzen", "unit": "pkg", "names": { "ru_orig": "Таблетки для стирки", "ru": "Таблетки для стирки", "de": "Waschmittel-Tabs" } },
@@ -152,7 +153,6 @@
 
     { "id": 103, "group": "papier", "unit": "pkg", "names": { "ru_orig": "Туалетная бумага", "ru": "Туалетная бумага", "de": "Toilettenpapier" } },
     { "id": 104, "group": "papier", "unit": "pkg", "names": { "ru_orig": "Бумажные полотенца", "ru": "Бумажные полотенца", "de": "Küchenrolle" } },
-    { "id": 105, "group": "papier", "unit": "pkg", "names": { "ru_orig": "Салфетки бумажные", "ru": "Бумажные салфетки", "de": "Servietten" } },
     { "id": 106, "group": "papier", "unit": "pkg", "names": { "ru_orig": "Альцвектюхер", "ru": "Универсальные салфетки для уборки", "de": "Allzwecktücher" } },
     { "id": 107, "group": "papier", "unit": "stk", "names": { "ru_orig": "Фольга", "ru": "Алюминиевая фольга", "de": "Alufolie" } },
     { "id": 108, "group": "papier", "unit": "stk", "names": { "ru_orig": "Пленка", "ru": "Пищевая пленка", "de": "Frischhaltefolie" } },
