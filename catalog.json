@@ -121,7 +121,7 @@
     { "id": 129, "group": "backen", "unit": "pkg", "names": { "ru_orig": "Макадамия", "ru": "Орехи макадамия", "de": "Macadamianüsse" } },
     { "id": 130, "group": "backen", "unit": "pkg", "names": { "ru_orig": "Пекан", "ru": "Орехи пекан", "de": "Pekannüsse" } },
 
-    { "id": 65,  "group": "gewuerze", "unit": "fl",  "names": { "ru_orig": "Растительное масло", "ru": "Подсолнечное масло", "de": "Sonnenblumenöl" } },
+    { "id": 65,  "group": "gewuerze", "unit": "fl",  "names": { "ru_orig": "Подсолнечное масло", "ru": "Подсолнечное масло", "de": "Sonnenblumenöl" } },
     { "id": 117, "group": "gewuerze", "unit": "fl", "names": { "ru_orig": "Оливковое масло для жарки", "ru": "Оливковое масло для жарки", "de": "Olivenöl zum Braten" } },
     { "id": 118, "group": "gewuerze", "unit": "fl", "names": { "ru_orig": "Оливковое масло Extra Virgin", "ru": "Оливковое масло первого отжима", "de": "Natives Olivenöl extra" } },
     { "id": 66,  "group": "gewuerze", "unit": "fl",  "names": { "ru_orig": "Уксус", "ru": "Уксус", "de": "Essig" } },
