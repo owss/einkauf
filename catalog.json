@@ -153,6 +153,7 @@
     { "id": 133, "group": "snacks", "unit": "pkg", "names": { "ru_orig": "Фисташки несолёные", "ru": "Несолёные фисташки", "de": "Pistazien (ungesalzen)" } },
     { "id": 82,  "group": "snacks", "unit": "pkg", "names": { "ru_orig": "Изюм", "ru": "Изюм", "de": "Rosinen" } },
     { "id": 83,  "group": "snacks", "unit": "pkg", "names": { "ru_orig": "Сливы сушеные", "ru": "Чернослив", "de": "Trockenpflaumen" } },
+    { "id": 141, "group": "snacks", "unit": "pkg", "names": { "ru_orig": "Курага", "ru": "Курага", "de": "Getrocknete Aprikosen" } },
 
     { "id": 84,  "group": "pflege", "unit": "fl",  "names": { "ru_orig": "Шампунь", "ru": "Шампунь", "de": "Shampoo" } },
     { "id": 135, "group": "pflege", "unit": "fl", "names": { "ru_orig": "Шампунь (К.)", "ru": "Шампунь (К.)", "de": "Shampoo (K.)" } },
