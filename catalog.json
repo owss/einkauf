@@ -100,7 +100,8 @@
     { "id": 51,  "group": "nudeln", "unit": "pkg", "names": { "ru_orig": "Рожки", "ru": "Рожки", "de": "Hörnchennudeln" } },
     { "id": 52,  "group": "nudeln", "unit": "pkg", "names": { "ru_orig": "Лапша", "ru": "Лапша", "de": "Nudeln" } },
     { "id": 53,  "group": "nudeln", "unit": "pkg", "names": { "ru_orig": "Суповая лапша", "ru": "Лапша для супа", "de": "Suppennudeln" } },
-    { "id": 54,  "group": "nudeln", "unit": "pkg", "names": { "ru_orig": "Рис", "ru": "Рис", "de": "Reis" } },
+    { "id": 54,  "group": "nudeln", "unit": "pkg", "names": { "ru_orig": "Рис", "ru": "Рис басмати", "de": "Basmati Reis" } },
+    { "id": 139, "group": "nudeln", "unit": "pkg", "names": { "ru_orig": "Рис жасмин", "ru": "Рис жасмин", "de": "Jasmin Reis" } },
 
     { "id": 55,  "group": "konserven", "unit": "dose", "names": { "ru_orig": "Консервы", "ru": "Консервы", "de": "Konserven" } },
     { "id": 56,  "group": "konserven", "unit": "dose", "names": { "ru_orig": "Капуста квашеная", "ru": "Квашеная капуста", "de": "Sauerkraut" } },
