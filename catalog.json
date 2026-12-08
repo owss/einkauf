@@ -137,7 +137,6 @@
     { "id": 71,  "group": "gewuerze", "unit": "pkg", "names": { "ru_orig": "Приправы", "ru": "Специи", "de": "Gewürze" } },
     { "id": 72,  "group": "gewuerze", "unit": "pkg", "names": { "ru_orig": "Приправа суповая, Вегета", "ru": "Приправа для супа «Вегета»", "de": "Suppenwürze (Vegeta)" } },
     { "id": 73,  "group": "gewuerze", "unit": "pkg", "names": { "ru_orig": "Приправы для салатов", "ru": "Приправа для салата Kania «Укроп и травы»", "de": "Kania Fix für Salatsauce Dill-Kräuter" } },
-    { "id": 74,  "group": "gewuerze", "unit": "pkg", "names": { "ru_orig": "Подливы", "ru": "Соус-подлива", "de": "Bratensoße" } },
     { "id": 75,  "group": "gewuerze", "unit": "stk", "names": { "ru_orig": "Томатная паста", "ru": "Томатная паста", "de": "Tomatenmark" } },
     { "id": 76,  "group": "gewuerze", "unit": "stk", "names": { "ru_orig": "Löwensenf", "ru": "Горчица «Löwensenf»", "de": "Löwensenf" } },
     { "id": 120, "group": "gewuerze", "unit": "pkg", "names": { "ru_orig": "Maggi Fix Венгерский гуляш", "ru": "Maggi Fix Венгерский гуляш", "de": "Maggi Fix Ungarischer Gulasch" } },
