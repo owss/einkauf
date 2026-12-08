@@ -522,21 +522,31 @@ function onExtraClose() {
    Einheit nur, wenn sie von der Standardeinheit abweicht – oder wenn eine Notiz folgt:
    dann lesen ältere App-Versionen Artikel und Einheit richtig und übergehen die Notiz. */
 const encName = s => encodeURIComponent(s).replace(/-/g, '%2D').replace(/_/g, '%5F');
-const encNote = n => '~' + encName(n);
+// Für das Innere komprimierter Links: Text bleibt UTF-8, nur %, - und _ werden maskiert.
+// decodeURIComponent liest beide Formen, der Decoder ist also derselbe.
+const encRaw = s => String(s).replace(/%/g, '%25').replace(/-/g, '%2D').replace(/_/g, '%5F');
 const numStr = q => String(Math.round(q * 1000) / 1000);
-function encodeDraft() {
+function encodeDraft(enc = encName) {
+  const note = n => '~' + enc(n);
   const parts = ['v1'];
   catalog.items.forEach(item => {
     const s = draft.q[item.id];
     if (!s || !(s.q > 0)) return;
     let tok = item.id + '-' + numStr(s.q);
     if (s.u !== item.unit || s.note) tok += '-' + s.u;
-    if (s.note) tok += '-' + encNote(s.note);
+    if (s.note) tok += '-' + note(s.note);
     parts.push(tok);
   });
   draft.x.filter(x => x.q > 0).forEach(x =>
-    parts.push(['x', encName(x.n), numStr(x.q), x.u, x.g].concat(x.note ? [encNote(x.note)] : []).join('-')));
+    parts.push(['x', enc(x.n), numStr(x.q), x.u, x.g].concat(x.note ? [note(x.note)] : []).join('-')));
   return parts.join('_');
+}
+// Einheitliche Textform (wie im v1-Link) – Grundlage für den Häkchen-Schlüssel,
+// damit dieselbe Liste als z1_- und als v1-Link dieselben Häkchen hat.
+function canonical(v1) {
+  const re = f => { try { return encName(decodeURIComponent(f)); } catch (e) { return f; } };
+  return v1.split('_').map(tok => tok.split('-').map((f, i, a) =>
+    a[0] === 'x' && i === 1 ? re(f) : i >= 2 && f[0] === '~' ? '~' + re(f.slice(1)) : f).join('-')).join('_');
 }
 function noteField(f, from) {
   const v = f.slice(from).find(s => s[0] === '~');
@@ -562,8 +572,8 @@ function decodeList(s) {
   return out;
 }
 /* ---------- Komprimierter Link ----------
-   #z1_<base64url(deflate-raw(v1-Text))> – nur wenn kürzer als der v1-Link und der Browser
-   CompressionStream kann (Chrome 103+, Safari 16.4+); sonst bleibt der Link v1. */
+   #z1_<base64url(deflate-raw(v1-Text mit UTF-8-Namen/Notizen))> – nur wenn kürzer als der
+   v1-Link und der Browser CompressionStream kann (Chrome 103+, Safari 16.4+); sonst bleibt v1. */
 const Z_PREFIX = 'z1_';
 const canZip = typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
 async function pipeBytes(bytes, stream) {
@@ -580,12 +590,13 @@ function fromB64url(s) {
   for (let i = 0; i < b.length; i++) u8[i] = b.charCodeAt(i);
   return u8;
 }
-async function packList(v1) {
-  if (!canZip) return v1;
+// plain = fertiger v1-Link-Text; inner = was komprimiert wird (Standard: derselbe Text)
+async function packList(plain, inner = plain) {
+  if (!canZip) return plain;
   try {
-    const z = Z_PREFIX + toB64url(await pipeBytes(new TextEncoder().encode(v1), new CompressionStream('deflate-raw')));
-    return z.length < v1.length ? z : v1;
-  } catch (e) { return v1; }
+    const z = Z_PREFIX + toB64url(await pipeBytes(new TextEncoder().encode(inner), new CompressionStream('deflate-raw')));
+    return z.length < plain.length ? z : plain;
+  } catch (e) { return plain; }
 }
 async function unpackList(hash) {
   const s = (hash || '').replace(/^#/, '');
@@ -615,7 +626,7 @@ const waLink = phone => 'https://wa.me/' + (phone || '') + '?text=' + encodeURIC
 async function openSend() {
   commitInput(liOf(draft.cur));
   sendState.n = countDraft();
-  sendState.url = location.href.split('#')[0] + '#' + await packList(encodeDraft());
+  sendState.url = location.href.split('#')[0] + '#' + await packList(encodeDraft(encName), encodeDraft(encRaw));
   sendState.editing = false; sendState.err = false; sendState.copied = false;
   renderSend();
   $('#dlg-send').showModal();
@@ -695,7 +706,7 @@ function onSendKey(e) {
 async function loadShopFromHash() {
   const payload = await unpackList(location.hash);
   const list = decodeList(payload);
-  if (list && list.length) { shopList = list; shopPayload = payload; }
+  if (list && list.length) { shopList = list; shopPayload = canonical(payload); }
   else { shopList = null; shopPayload = ''; }
 }
 const checksKey = () => 'einkauf.checks.' + hashStr(shopPayload);
