@@ -45,7 +45,7 @@
     { "id": 9,   "group": "obst", "unit": "stk",  "names": { "ru_orig": "Паприка красная", "ru": "Красный болгарский перец", "de": "Paprika (rot)" } },
     { "id": 112, "group": "obst", "unit": "stk", "names": { "ru_orig": "Паприка жёлтая", "ru": "Жёлтый болгарский перец", "de": "Paprika (gelb)" } },
     { "id": 113, "group": "obst", "unit": "stk", "names": { "ru_orig": "Паприка оранжевая", "ru": "Оранжевый болгарский перец", "de": "Paprika (orange)" } },
-    { "id": 114, "group": "obst", "unit": "stk", "names": { "ru_orig": "Паприка острая", "ru": "Сладкий перец рамиро", "de": "Spitzpaprika" } },
+    { "id": 114, "group": "obst", "unit": "stk", "names": { "ru_orig": "Паприка длинная", "ru": "Длинный сладкий перец", "de": "Paprika (spitz)" } },
     { "id": 10,  "group": "obst", "unit": "bund", "names": { "ru_orig": "Редиска", "ru": "Редис", "de": "Radieschen" } },
     { "id": 11,  "group": "obst", "unit": "kg",   "names": { "ru_orig": "Лук репчатый", "ru": "Репчатый лук", "de": "Zwiebeln" } },
     { "id": 12,  "group": "obst", "unit": "bund", "names": { "ru_orig": "Лук зеленый", "ru": "Зеленый лук", "de": "Frühlingszwiebeln" } },
