@@ -561,6 +561,39 @@ function decodeList(s) {
   });
   return out;
 }
+/* ---------- Komprimierter Link ----------
+   #z1_<base64url(deflate-raw(v1-Text))> – nur wenn kürzer als der v1-Link und der Browser
+   CompressionStream kann (Chrome 103+, Safari 16.4+); sonst bleibt der Link v1. */
+const Z_PREFIX = 'z1_';
+const canZip = typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
+async function pipeBytes(bytes, stream) {
+  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+}
+function toB64url(u8) {
+  let s = '';
+  for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function fromB64url(s) {
+  s = s.replace(/-/g, '+').replace(/_/g, '/');
+  const b = atob(s + '==='.slice((s.length + 3) % 4)), u8 = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) u8[i] = b.charCodeAt(i);
+  return u8;
+}
+async function packList(v1) {
+  if (!canZip) return v1;
+  try {
+    const z = Z_PREFIX + toB64url(await pipeBytes(new TextEncoder().encode(v1), new CompressionStream('deflate-raw')));
+    return z.length < v1.length ? z : v1;
+  } catch (e) { return v1; }
+}
+async function unpackList(hash) {
+  const s = (hash || '').replace(/^#/, '');
+  if (!s.startsWith(Z_PREFIX)) return s;
+  if (!canZip) return '';
+  try { return new TextDecoder().decode(await pipeBytes(fromB64url(s.slice(Z_PREFIX.length)), new DecompressionStream('deflate-raw'))); }
+  catch (e) { return ''; }
+}
 function hashStr(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
 
 /* ---------- Senden ---------- */
@@ -579,10 +612,10 @@ function normalizePhone(s) {
 }
 const waLink = phone => 'https://wa.me/' + (phone || '') + '?text=' + encodeURIComponent(t('waText', sendState.n, sendState.url));
 
-function openSend() {
+async function openSend() {
   commitInput(liOf(draft.cur));
   sendState.n = countDraft();
-  sendState.url = location.href.split('#')[0] + '#' + encodeDraft();
+  sendState.url = location.href.split('#')[0] + '#' + await packList(encodeDraft());
   sendState.editing = false; sendState.err = false; sendState.copied = false;
   renderSend();
   $('#dlg-send').showModal();
@@ -658,9 +691,11 @@ function onSendKey(e) {
 }
 
 /* ---------- Einkaufen ---------- */
-function loadShopFromHash() {
-  const list = decodeList(location.hash);
-  if (list && list.length) { shopList = list; shopPayload = location.hash.replace(/^#/, ''); }
+// shopPayload = entpackter v1-Text: Häkchen hängen am Inhalt, nicht an der Kodierung des Links
+async function loadShopFromHash() {
+  const payload = await unpackList(location.hash);
+  const list = decodeList(payload);
+  if (list && list.length) { shopList = list; shopPayload = payload; }
   else { shopList = null; shopPayload = ''; }
 }
 const checksKey = () => 'einkauf.checks.' + hashStr(shopPayload);
@@ -769,7 +804,7 @@ async function init() {
   draft.x.forEach(x => { if (!groupById.has(x.g)) x.g = catalog.groups[0].id; });
   if (draft.cur && !findRow(draft.cur)) draft.cur = null;
 
-  loadShopFromHash();
+  await loadShopFromHash();
   mode = shopList ? 'shop' : 'entry';
 
   $('#lang').addEventListener('click', e => {
@@ -799,7 +834,7 @@ async function init() {
     if (!confirm(t('confirmNew'))) return;
     draft = { q: {}, x: [], cur: null }; saveDraft(); renderEntry(); window.scrollTo(0, 0);
   });
-  window.addEventListener('hashchange', () => { loadShopFromHash(); if (shopList) { setMode('shop'); window.scrollTo(0, 0); } });
+  window.addEventListener('hashchange', async () => { await loadShopFromHash(); if (shopList) { setMode('shop'); window.scrollTo(0, 0); } });
 
   if (!draft.cur && countDraft() === 0 && mode === 'entry') draft.cur = allRows()[0].key;
   renderAll();
