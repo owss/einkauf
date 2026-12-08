@@ -91,6 +91,11 @@ button.link { background: none; border: 0; text-decoration: underline; text-unde
 .step:active { background: var(--soft-2); }
 .qin { font: 700 24px var(--sans); text-align: center; border: 1.5px solid var(--line); border-radius: 14px; min-width: 0; width: 100%; background: var(--paper); color: var(--ink); }
 .qin:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+.note { display: block; font: italic 400 13px/1.35 var(--sans); color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; letter-spacing: 0; text-transform: none; }
+.note::before { content: "✎ "; font-style: normal; }
+.note-in { font: 16px var(--sans); padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); width: 100%; min-width: 0; }
+.note-in:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--ring); }
+button.note-btn { justify-self: start; }
 .units { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; scrollbar-width: none; }
 .chip { flex: none; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 6px 14px; min-height: 40px; font-size: 15px; }
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
@@ -255,7 +260,8 @@ const T = {
     addContact: 'Hinzufügen', contactName: 'Name', contactPhone: 'Handynummer',
     phoneHint: 'z. B. 0170 1234567 oder +49 170 1234567. Wird nur auf diesem Gerät gespeichert.',
     invalidContact: 'Bitte Name und eine gültige Handynummer eingeben.',
-    waText: (n, url) => 'Einkaufsliste (' + n + ' Artikel): ' + url
+    waText: (n, url) => 'Einkaufsliste (' + n + ' Artikel): ' + url,
+    noteBtn: '✎ Notiz', note: 'Notiz', notePh: 'z. B. Bio, große Packung'
   },
   ru: {
     title: 'Список покупок', tabEntry: 'Заполнить', tabShop: 'Покупки',
@@ -281,7 +287,8 @@ const T = {
     addContact: 'Добавить', contactName: 'Имя', contactPhone: 'Номер телефона',
     phoneHint: 'напр. 0170 1234567 или +49 170 1234567. Хранится только на этом устройстве.',
     invalidContact: 'Введите имя и корректный номер телефона.',
-    waText: (n, url) => 'Список покупок (' + n + ' поз.): ' + url
+    waText: (n, url) => 'Список покупок (' + n + ' поз.): ' + url,
+    noteBtn: '✎ Заметка', note: 'Заметка', notePh: 'напр. био, большая упаковка'
   }
 };
 
@@ -321,22 +328,38 @@ function findRow(key) { return allRows().find(r => r.key === key) || null; }
 function getState(key) {
   if (key[0] === 'c') {
     const id = +key.slice(1), item = itemById.get(id), s = draft.q[id];
-    return { q: s ? s.q : 0, u: s ? s.u : item.unit };
+    return { q: s ? s.q : 0, u: s ? s.u : item.unit, note: (s && s.note) || '' };
   }
   const x = draft.x.find(x => x.k === key);
-  return x ? { q: x.q, u: x.u } : { q: 0, u: 'stk' };
+  return x ? { q: x.q, u: x.u, note: x.note || '' } : { q: 0, u: 'stk', note: '' };
+}
+// Eintrag für Katalogartikel nur behalten, wenn er etwas vom Standard Abweichendes enthält
+function putQ(id, s) {
+  const e = { q: s.q, u: s.u };
+  if (s.note) e.note = s.note;
+  if (e.q > 0 || e.u !== itemById.get(id).unit || e.note) draft.q[id] = e; else delete draft.q[id];
 }
 function setState(key, q, u) {
   q = Math.max(0, Math.round(q * 1000) / 1000);
-  if (key[0] === 'c') {
-    const id = +key.slice(1);
-    if (q > 0 || u !== itemById.get(id).unit) draft.q[id] = { q, u }; else delete draft.q[id];
-  } else {
+  if (key[0] === 'c') putQ(+key.slice(1), { q, u, note: getState(key).note });
+  else {
     const x = draft.x.find(x => x.k === key);
     if (x) { x.q = q; x.u = u; }
   }
   saveDraft();
 }
+const NOTE_MAX = 60;
+function setNote(key, note) {
+  note = String(note || '').trim().slice(0, NOTE_MAX);
+  if (key[0] === 'c') { const st = getState(key); putQ(+key.slice(1), { q: st.q, u: st.u, note }); }
+  else {
+    const x = draft.x.find(x => x.k === key);
+    if (x) { if (note) x.note = note; else delete x.note; }
+  }
+  saveDraft();
+}
+const noteHtml = n => (n ? '<span class="note">' + esc(n) + '</span>' : '');
+let noteOpen = null;   // Schlüssel des Artikels, dessen Notizfeld gerade aufgeklappt ist
 function countDraft() {
   return Object.values(draft.q).filter(s => s.q > 0).length + draft.x.filter(x => x.q > 0).length;
 }
@@ -346,7 +369,7 @@ function rowHtml(r) {
   const name = r.item ? nameOf(r.item) : r.extra.n;
   return '<li class="row' + (has ? ' has' : '') + (cur ? ' cur' : '') + '" data-key="' + esc(r.key) + '">' +
     '<button type="button" class="row-head" aria-expanded="' + cur + '">' +
-      '<span class="name">' + esc(name) + (r.extra ? ' <span class="tag">' + esc(t('extraTag')) + '</span>' : '') + '</span>' +
+      '<span class="name">' + esc(name) + (r.extra ? ' <span class="tag">' + esc(t('extraTag')) + '</span>' : '') + (cur ? '' : noteHtml(st.note)) + '</span>' +
       '<span class="qty">' + (has ? esc(fmtQty(st.q, st.u)) : '–') + '</span>' +
     '</button>' + (cur ? editorHtml(r, st) : '') + '</li>';
 }
@@ -360,6 +383,10 @@ function editorHtml(r, st) {
       '<button type="button" class="step" data-act="plus" aria-label="' + esc(t('more')) + '">+</button>' +
     '</div>' +
     '<div class="units" role="group" aria-label="' + esc(t('unit')) + '">' + chips + '</div>' +
+    (st.note || noteOpen === r.key
+      ? '<input class="note-in" type="text" maxlength="' + NOTE_MAX + '" enterkeyhint="next" autocomplete="off" value="' + esc(st.note) +
+        '" placeholder="' + esc(t('notePh')) + '" aria-label="' + esc(t('note')) + '">'
+      : '<button type="button" class="link note-btn" data-act="note">' + esc(t('noteBtn')) + '</button>') +
     '<div class="actions">' +
       (r.extra ? '<button type="button" class="ghost" data-act="remove">' + esc(t('remove')) + '</button>' : '') +
       '<button type="button" class="ghost" data-act="skip">' + esc(t('skip')) + '</button>' +
@@ -391,6 +418,7 @@ function updateCounts() {
 }
 function setCur(key, scroll = true) {
   const old = draft.cur;
+  if (key !== noteOpen) noteOpen = null;
   draft.cur = key; saveDraft();
   if (old && old !== key) updateRow(old);
   if (key) updateRow(key); else updateCounts();
@@ -437,6 +465,11 @@ function onEntryClick(e) {
     const st = getState(key); setState(key, 0, st.u); goNext(key);
   } else if (act === 'next') {
     commitInput(li); goNext(key);
+  } else if (act === 'note') {
+    commitInput(li);
+    noteOpen = key; updateRow(key);
+    const inp = liOf(key) && liOf(key).querySelector('.note-in');
+    if (inp) inp.focus();
   } else if (act === 'remove') {
     const rows = allRows(), i = rows.findIndex(r => r.key === key), nxt = rows[i + 1];
     draft.x = draft.x.filter(x => x.k !== key);
@@ -445,6 +478,7 @@ function onEntryClick(e) {
   }
 }
 function onEntryInput(e) {
+  if (e.target.classList.contains('note-in')) { setNote(e.target.closest('li.row').dataset.key, e.target.value); return; }
   if (!e.target.classList.contains('qin')) return;
   const li = e.target.closest('li.row'), key = li.dataset.key, st = getState(key);
   setState(key, parseNum(e.target.value), st.u);
@@ -454,7 +488,7 @@ function onEntryInput(e) {
   updateCounts();
 }
 function onEntryKey(e) {
-  if (e.key === 'Enter' && e.target.classList.contains('qin')) {
+  if (e.key === 'Enter' && (e.target.classList.contains('qin') || e.target.classList.contains('note-in'))) {
     e.preventDefault();
     const li = e.target.closest('li.row'); commitInput(li); goNext(li.dataset.key);
   }
@@ -484,18 +518,29 @@ function onExtraClose() {
 }
 
 /* ---------- Link-Format ----------
-   #v1_<id>-<menge>[-<einheit>]_..._x-<name>-<menge>-<einheit>-<gruppe>
-   Einheit nur, wenn sie von der Standardeinheit abweicht. */
+   #v1_<id>-<menge>[-<einheit>][-~<notiz>]_..._x-<name>-<menge>-<einheit>-<gruppe>[-~<notiz>]
+   Einheit nur, wenn sie von der Standardeinheit abweicht – oder wenn eine Notiz folgt:
+   dann lesen ältere App-Versionen Artikel und Einheit richtig und übergehen die Notiz. */
 const encName = s => encodeURIComponent(s).replace(/-/g, '%2D').replace(/_/g, '%5F');
+const encNote = n => '~' + encName(n);
 const numStr = q => String(Math.round(q * 1000) / 1000);
 function encodeDraft() {
   const parts = ['v1'];
   catalog.items.forEach(item => {
     const s = draft.q[item.id];
-    if (s && s.q > 0) parts.push(item.id + '-' + numStr(s.q) + (s.u !== item.unit ? '-' + s.u : ''));
+    if (!s || !(s.q > 0)) return;
+    let tok = item.id + '-' + numStr(s.q);
+    if (s.u !== item.unit || s.note) tok += '-' + s.u;
+    if (s.note) tok += '-' + encNote(s.note);
+    parts.push(tok);
   });
-  draft.x.filter(x => x.q > 0).forEach(x => parts.push(['x', encName(x.n), numStr(x.q), x.u, x.g].join('-')));
+  draft.x.filter(x => x.q > 0).forEach(x =>
+    parts.push(['x', encName(x.n), numStr(x.q), x.u, x.g].concat(x.note ? [encNote(x.note)] : []).join('-')));
   return parts.join('_');
+}
+function noteField(f, from) {
+  const v = f.slice(from).find(s => s[0] === '~');
+  return v ? decodeURIComponent(v.slice(1)).slice(0, NOTE_MAX) : '';
 }
 function decodeList(s) {
   s = (s || '').replace(/^#/, '');
@@ -506,10 +551,11 @@ function decodeList(s) {
     try {
       if (f[0] === 'x') {
         const n = decodeURIComponent(f[1] || ''), q = parseFloat(f[2]);
-        if (n && q > 0) out.push({ key: 'x:' + out.length, n, q, u: f[3] || 'stk', g: f[4] || '' });
+        if (n && q > 0) out.push({ key: 'x:' + out.length, n, q, u: f[3] || 'stk', g: f[4] || '', note: noteField(f, 5) });
       } else {
         const id = parseInt(f[0], 10), q = parseFloat(f[1]), item = itemById.get(id);
-        if (id > 0 && q > 0) out.push({ key: 'c' + id, id, item, q, u: f[2] || (item ? item.unit : 'stk'), g: item ? item.group : '' });
+        const u = f.slice(2).find(s => s && s[0] !== '~');
+        if (id > 0 && q > 0) out.push({ key: 'c' + id, id, item, q, u: u || (item ? item.unit : 'stk'), g: item ? item.group : '', note: noteField(f, 2) });
       }
     } catch (e) { /* kaputtes Stück überspringen */ }
   });
@@ -628,7 +674,7 @@ function groupOrder() {
 }
 function shopItemHtml(e, done) {
   return '<li><button type="button" class="shop-item' + (done ? ' done' : '') + '" data-key="' + esc(e.key) + '" aria-pressed="' + done + '">' +
-    '<span class="box" aria-hidden="true"></span><span class="name">' + esc(shopName(e)) + '</span>' +
+    '<span class="box" aria-hidden="true"></span><span class="name">' + esc(shopName(e)) + noteHtml(e.note) + '</span>' +
     '<span class="qty">' + esc(fmtQty(e.q, e.u)) + '</span></button></li>';
 }
 function renderShop() {
@@ -673,8 +719,12 @@ function importToDraft() {
   if (countDraft() > 0 && !confirm(t('confirmImport'))) return;
   draft = { q: {}, x: [], cur: null };
   shopList.forEach((e, i) => {
-    if (e.item) draft.q[e.id] = { q: e.q, u: e.u };
-    else draft.x.push({ k: 'x' + Date.now().toString(36) + i, n: shopName(e), q: e.q, u: e.u, g: groupById.has(e.g) ? e.g : catalog.groups[0].id });
+    if (e.item) putQ(e.id, { q: e.q, u: e.u, note: e.note });
+    else {
+      const x = { k: 'x' + Date.now().toString(36) + i, n: shopName(e), q: e.q, u: e.u, g: groupById.has(e.g) ? e.g : catalog.groups[0].id };
+      if (e.note) x.note = e.note;
+      draft.x.push(x);
+    }
   });
   saveDraft();
   setMode('entry');
