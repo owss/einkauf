@@ -184,7 +184,8 @@
     { "id": 106, "group": "papier", "unit": "pkg", "names": { "ru_orig": "Альцвектюхер", "ru": "Универсальные салфетки для уборки", "de": "Allzwecktücher" } },
     { "id": 107, "group": "papier", "unit": "stk", "names": { "ru_orig": "Фольга", "ru": "Алюминиевая фольга", "de": "Alufolie" } },
     { "id": 108, "group": "papier", "unit": "stk", "names": { "ru_orig": "Пленка", "ru": "Пищевая пленка", "de": "Frischhaltefolie" } },
-    { "id": 109, "group": "papier", "unit": "stk", "names": { "ru_orig": "Бумага для выпечки", "ru": "Бумага для выпечки", "de": "Backpapier" } },
+    { "id": 109, "group": "papier", "unit": "stk", "names": { "ru_orig": "Бумага для выпечки (рулон)", "ru": "Бумага для выпечки (рулон)", "de": "Backpapier (Rolle)" } },
+    { "id": 142, "group": "papier", "unit": "pkg", "names": { "ru_orig": "Бумага для выпечки (листы)", "ru": "Бумага для выпечки (листы)", "de": "Backpapier (Blätter)" } },
     { "id": 110, "group": "papier", "unit": "pkg", "names": { "ru_orig": "Пакетики для тормозка", "ru": "Пакеты для бутербродов", "de": "Frühstücksbeutel" } },
     { "id": 111, "group": "papier", "unit": "pkg", "names": { "ru_orig": "Пакетики для заморозки", "ru": "Пакеты для заморозки", "de": "Gefrierbeutel" } }
   ]
