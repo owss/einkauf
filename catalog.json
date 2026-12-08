@@ -106,6 +106,7 @@
     { "id": 55,  "group": "konserven", "unit": "dose", "names": { "ru_orig": "Консервы", "ru": "Консервы", "de": "Konserven" } },
     { "id": 56,  "group": "konserven", "unit": "dose", "names": { "ru_orig": "Капуста квашеная", "ru": "Квашеная капуста", "de": "Sauerkraut" } },
     { "id": 57,  "group": "konserven", "unit": "glas", "names": { "ru_orig": "Вишня", "ru": "Вишня в банке", "de": "Schattenmorellen (Glas)" } },
+    { "id": 140, "group": "konserven", "unit": "dose", "names": { "ru_orig": "Персики", "ru": "Консервированные персики", "de": "Pfirsiche (Dose)" } },
 
     { "id": 58,  "group": "backen", "unit": "pkg", "names": { "ru_orig": "Мука", "ru": "Мука", "de": "Mehl" } },
     { "id": 59,  "group": "backen", "unit": "pkg", "names": { "ru_orig": "Сахар", "ru": "Сахар", "de": "Zucker" } },
