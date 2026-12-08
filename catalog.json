@@ -157,7 +157,7 @@
     { "id": 84,  "group": "pflege", "unit": "fl",  "names": { "ru_orig": "Шампунь", "ru": "Шампунь", "de": "Shampoo" } },
     { "id": 135, "group": "pflege", "unit": "fl", "names": { "ru_orig": "Шампунь (К.)", "ru": "Шампунь (К.)", "de": "Shampoo (K.)" } },
     { "id": 85,  "group": "pflege", "unit": "fl",  "names": { "ru_orig": "Ополаскиватель для волос", "ru": "Бальзам-ополаскиватель для волос", "de": "Haarspülung" } },
-    { "id": 86,  "group": "pflege", "unit": "stk", "names": { "ru_orig": "Лак для волос", "ru": "Лак для волос", "de": "Haarspray" } },
+    { "id": 86,  "group": "pflege", "unit": "stk", "names": { "ru_orig": "Лак для волос", "ru": "Лак для волос Wellaflex", "de": "Wellaflex Haarspray (Wella)" } },
     { "id": 87,  "group": "pflege", "unit": "fl",  "names": { "ru_orig": "Мыло купаться", "ru": "Гель для душа", "de": "Duschgel" } },
     { "id": 136, "group": "pflege", "unit": "fl", "names": { "ru_orig": "Мыло купаться (К.)", "ru": "Гель для душа (К.)", "de": "Duschgel (K.)" } },
     { "id": 88,  "group": "pflege", "unit": "fl",  "names": { "ru_orig": "Мыло для рук", "ru": "Жидкое мыло для рук", "de": "Flüssigseife" } },
