@@ -147,7 +147,7 @@
     { "id": 79,  "group": "suess", "unit": "dose", "names": { "ru_orig": "Сгущенка", "ru": "Сгущенное молоко", "de": "Gezuckerte Kondensmilch" } },
     { "id": 134, "group": "suess", "unit": "pkg", "names": { "ru_orig": "Завтрак (К.)", "ru": "Завтрак (К.)", "de": "Frühstück (K.)" } },
 
-    { "id": 80,  "group": "snacks", "unit": "pkg", "names": { "ru_orig": "Соленое печенье", "ru": "Соленые крекеры", "de": "Salzgebäck" } },
+    { "id": 80,  "group": "snacks", "unit": "pkg", "names": { "ru_orig": "Соленое печенье", "ru": "Солёные крекеры «TUC»", "de": "TUC Cracker" } },
     { "id": 131, "group": "snacks", "unit": "pkg", "names": { "ru_orig": "Арахис жареный несолёный", "ru": "Жареный несолёный арахис", "de": "Erdnüsse (geröstet, ungesalzen)" } },
     { "id": 132, "group": "snacks", "unit": "pkg", "names": { "ru_orig": "Фисташки солёные", "ru": "Солёные фисташки", "de": "Pistazien (gesalzen)" } },
     { "id": 133, "group": "snacks", "unit": "pkg", "names": { "ru_orig": "Фисташки несолёные", "ru": "Несолёные фисташки", "de": "Pistazien (ungesalzen)" } },
