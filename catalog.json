@@ -67,7 +67,7 @@
 
     { "id": 25,  "group": "getraenke", "unit": "fl",   "names": { "ru_orig": "Напитки", "ru": "Напитки", "de": "Getränke" } },
     { "id": 26,  "group": "getraenke", "unit": "fl",   "names": { "ru_orig": "Лимонад", "ru": "Лимонад", "de": "Limonade" } },
-    { "id": 27,  "group": "getraenke", "unit": "glas", "names": { "ru_orig": "Каро", "ru": "Кофейный напиток «Caro»", "de": "Caro Kaffee" } },
+    { "id": 27,  "group": "getraenke", "unit": "dose", "names": { "ru_orig": "Каро", "ru": "Кофейный напиток «Caro»", "de": "Caro Kaffee" } },
     { "id": 28,  "group": "getraenke", "unit": "pkg",  "names": { "ru_orig": "Landkaffee", "ru": "Ячменный кофейный напиток", "de": "Landkaffee" } },
     { "id": 29,  "group": "getraenke", "unit": "pkg",  "names": { "ru_orig": "Какао", "ru": "Какао", "de": "Kakao" } },
 
@@ -101,7 +101,7 @@
     { "id": 54,  "group": "nudeln", "unit": "pkg", "names": { "ru_orig": "Рис", "ru": "Рис", "de": "Reis" } },
 
     { "id": 55,  "group": "konserven", "unit": "dose", "names": { "ru_orig": "Консервы", "ru": "Консервы", "de": "Konserven" } },
-    { "id": 56,  "group": "konserven", "unit": "glas", "names": { "ru_orig": "Капуста квашеная", "ru": "Квашеная капуста", "de": "Sauerkraut" } },
+    { "id": 56,  "group": "konserven", "unit": "dose", "names": { "ru_orig": "Капуста квашеная", "ru": "Квашеная капуста", "de": "Sauerkraut" } },
     { "id": 57,  "group": "konserven", "unit": "glas", "names": { "ru_orig": "Вишня", "ru": "Вишня в банке", "de": "Schattenmorellen (Glas)" } },
 
     { "id": 58,  "group": "backen", "unit": "pkg", "names": { "ru_orig": "Мука", "ru": "Мука", "de": "Mehl" } },
